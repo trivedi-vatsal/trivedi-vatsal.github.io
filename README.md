@@ -25,14 +25,15 @@ Open [http://localhost:4321](http://localhost:4321). Dev still runs locally; can
 
 ## Scripts
 
-| Command             | Description                      |
-| ------------------- | -------------------------------- |
-| `pnpm dev`          | Start dev server                 |
-| `pnpm build`        | Production build to `dist/`      |
-| `pnpm preview`      | Preview production build         |
-| `pnpm check`        | Type-check with Astro            |
-| `pnpm format`       | Format with Prettier             |
-| `pnpm format:check` | Check formatting without writing |
+| Command                | Description                      |
+| ---------------------- | -------------------------------- |
+| `pnpm dev`             | Start dev server                 |
+| `pnpm build`           | Production build to `dist/`      |
+| `pnpm preview`         | Preview production build         |
+| `pnpm check`           | Type-check with Astro            |
+| `pnpm check:discovery` | Check AMA/Sites behavior         |
+| `pnpm format`          | Format with Prettier             |
+| `pnpm format:check`    | Check formatting without writing |
 
 ## Preview a production build
 
@@ -139,6 +140,49 @@ What each entry gets:
 
 `draft: true` works the same as for blog posts.
 
+## AMA
+
+`/ama/` lists public answers; each gets a stable `/ama/<filename>/` URL. Add flat Markdown files under `src/content/ama/`:
+
+```yaml
+---
+question: 'Your approved question'
+description: 'A short summary of the answer for previews.'
+askedDate: 2026-11-25
+answeredDate: 2026-11-25
+# updatedDate: 2026-11-26
+draft: true
+---
+Write your answer in Markdown here.
+```
+
+Start with a draft, replace the example text, and set `draft: false` when ready. A published answer must have a body; its answer date cannot precede its asked date, and an update cannot precede the answer date. Drafts appear in development only and are excluded from production pages, navigation, sitemap, and OG images.
+
+“Ask a question by email” opens the visitor’s email composer; it does not submit or store a message on the website. Review incoming questions manually and publish answers through these files. Sender identity is omitted by default; get permission before including personal details.
+
+## Sites
+
+`/sites/` is a curated gallery of lasting recommendations, separate from the chronological bookmarks in Notes. Add flat Markdown files under `src/content/sites/`:
+
+```yaml
+---
+title: 'A site you recommend'
+url: https://example.com
+description: 'Why you personally think this site is worth visiting.'
+addedDate: 2026-11-25
+tags: ['Design', 'Engineering']
+# image: /sites/example.webp
+# imageAlt: 'Description of the site screenshot'
+draft: true
+---
+```
+
+URLs must use HTTP(S). Screenshots are optional: put optimized images in `public/sites/` and supply `imageAlt` when using `image`. Cards reserve a 16:10 preview area, use lazy loading, and fall back to a domain/initial card when an image fails. No screenshot service or metadata scraping is required. Markdown body text is unused.
+
+Search matches title, domain, description, and tags. Combine it with a topic filter; views can be bookmarked with `?q=design&tag=Design`. All published cards remain available without JavaScript. Drafts appear only in development. The included example entries are drafts, not published recommendations or answers.
+
+Run `pnpm check:discovery` for focused sorting, filtering, date, URL, and answer-body checks.
+
 ## Deployment
 
 The site deploys to GitHub Pages on push to `main` via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). The custom domain is configured in [`public/CNAME`](public/CNAME).
@@ -164,10 +208,10 @@ GitHub’s [custom domain docs](https://docs.github.com/en/pages/configuring-a-c
 public/          Static assets (images, CNAME)
 src/
   components/    Astro sections and shadcn UI
-  content/       Blog posts (blog/) and log entries (notes/)
+  content/       Blog posts (blog/), log entries (notes/), AMA, and Sites
   layouts/       Page layouts
   lib/           Constants and utilities
-  pages/         Routes (/, /work, /blog, /notes, /go)
+  pages/         Routes (/, /work, /blog, /notes, /go, /ama, /sites)
   styles/        Global CSS
 astro.config.ts
 src/styles/globals.css   Tailwind theme + base styles

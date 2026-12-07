@@ -1,0 +1,21 @@
+---
+import { LINKS } from '../../lib/constants'
+const email = LINKS.mail.replace(/^mailto:/, '')
+const href = `${LINKS.mail}?subject=${encodeURIComponent('A question for your AMA')}`
+---
+
+<div class="space-y-3">
+  <a
+    href={href}
+    class="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex min-h-11 items-center gap-3 rounded-md px-4 py-2 text-sm font-medium transition-colors"
+  >
+    Ask a question by email <span aria-hidden="true">↗</span>
+  </a>
+  <p class="text-muted-foreground text-xs leading-relaxed">
+    Opens your email app. You can also write to <a
+      class="hover:text-primary break-all underline underline-offset-4"
+      href={LINKS.mail}>{email}</a
+    >. Questions are reviewed before an answer is published; your name and email
+    stay private by default.
+  </p>
+</div>
