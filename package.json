@@ -9,7 +9,7 @@
   "license": "MIT",
   "scripts": {
     "build": "astro build",
-    "check": "astro-check",
+    "check": "astro check",
     "dev": "astro dev",
     "format": "prettier -w . --cache",
     "format:check": "prettier -c .",
