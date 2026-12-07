@@ -14,7 +14,8 @@
     "format": "prettier -w . --cache",
     "format:check": "prettier -c .",
     "preview": "astro preview",
-    "start": "astro dev"
+    "start": "astro dev",
+    "check:discovery": "node --experimental-strip-types scripts/check-discovery.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.14",

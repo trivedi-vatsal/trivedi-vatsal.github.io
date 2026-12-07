@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content'
 import { glob } from 'astro/loaders'
+import { validAnswerDates, validWebUrl } from './lib/discovery'
 import {
   NOTE_STATUSES,
   NOTE_TYPES,
@@ -56,4 +57,53 @@ const notes = defineCollection({
   }),
 })
 
-export const collections = { blog, notes }
+const ama = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/ama' }),
+  schema: z
+    .object({
+      question: z.string().trim().min(1),
+      description: z.string().trim().min(1),
+      askedDate: z.coerce.date(),
+      answeredDate: z.coerce.date(),
+      updatedDate: z.coerce.date().optional(),
+      draft: z.boolean().default(false),
+    })
+    .refine((entry) => validAnswerDates(entry.askedDate, entry.answeredDate), {
+      message: 'answeredDate must not precede askedDate',
+      path: ['answeredDate'],
+    })
+    .refine(
+      (entry) => !entry.updatedDate || entry.updatedDate >= entry.answeredDate,
+      {
+        message: 'updatedDate must not precede answeredDate',
+        path: ['updatedDate'],
+      },
+    ),
+})
+
+const sites = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/sites' }),
+  schema: z
+    .object({
+      title: z.string().trim().min(1),
+      url: z.string().url().refine(validWebUrl, 'url must be http(s)'),
+      description: z.string().trim().min(1),
+      addedDate: z.coerce.date(),
+      tags: z.array(z.string().trim().min(1)).default([]),
+      image: z
+        .string()
+        .refine(
+          (value) => /^\/(?!\/)/.test(value) || validWebUrl(value),
+          'image must be a local absolute path or http(s) URL',
+        )
+        .optional(),
+      imageAlt: z.string().trim().min(1).optional(),
+      draft: z.boolean().default(false),
+    })
+    .refine((entry) => !entry.image || Boolean(entry.imageAlt), {
+      message: 'imageAlt is required for a screenshot',
+      path: ['imageAlt'],
+    }),
+})
+
+export const collections = { blog, notes, ama, sites }
