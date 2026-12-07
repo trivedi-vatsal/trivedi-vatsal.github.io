@@ -1,0 +1,72 @@
+---
+title: 'Speed, cost, quality: a project can commit to two'
+description: "The contractor's napkin Venn of fast, cheap and good, with a fourth circle for free work, every combination named, and the scope lever the napkin leaves out."
+pubDate: 2026-12-07
+tags: ['engineering', 'craftsmanship', 'work']
+---
+
+import { ConstraintExplorer } from '@/components/blog/fast-cheap-quality/ConstraintExplorer'
+import { ScopeLever } from '@/components/blog/fast-cheap-quality/ScopeLever'
+import FactorCard from '@/components/blog/fast-cheap-quality/FactorCard.astro'
+
+Every engagement balances delivery time, budget and quality. A zero budget sits apart, meeting only the outcomes where standards drop or the work moves in-house. Select the constraints a client sets, or tap any region of the diagram.
+
+## Four constraints, 15 combinations, seven distinct trade-offs
+
+The remaining combinations are single priorities, equivalents of an existing outcome, or not achievable. Select a row to highlight it in the diagram.
+
+<ConstraintExplorer client:visible />
+
+## Scope is the fourth variable
+
+This is the project management triangle. Time, cost and quality compete only while the amount of work stays fixed. Reduce scope and the three constraints converge.
+
+<ScopeLever client:visible />
+
+## Factors outside the three constraints
+
+Each shifts cost between the delivery team and the client. Address them explicitly during scoping.
+
+<div className="my-6 grid gap-4 sm:grid-cols-2">
+
+<FactorCard>
+
+### Scope
+
+The volume of work committed. Reducing it is the most reliable way to satisfy all three constraints.
+
+> We can meet the date and budget by phasing delivery. Phase one would include the following.
+
+</FactorCard>
+
+<FactorCard>
+
+### Risk
+
+Faster, lower-cost delivery typically transfers the risk of rework and delay to the client.
+
+> A lower estimate shifts risk to your side. These items fall outside it.
+
+</FactorCard>
+
+<FactorCard>
+
+### Lifecycle cost
+
+Lower upfront cost often raises long-term cost: technical debt in software, maintenance in construction.
+
+> This option costs less now and more over three years. Which horizon matters more?
+
+</FactorCard>
+
+<FactorCard>
+
+### Relationship
+
+An established relationship can create some flexibility, funded by goodwill rather than budget.
+
+> Given our history, we can start earlier. This is a one-time accommodation, not a revised rate.
+
+</FactorCard>
+
+</div>
