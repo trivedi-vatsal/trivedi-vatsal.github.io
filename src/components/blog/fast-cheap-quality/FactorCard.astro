@@ -1,0 +1,13 @@
+---
+/*
+ * A card for one factor: a markdown heading, a line of explanation and a
+ * blockquote with what to say to the client. The heading stays in the markdown
+ * so it still appears in the table of contents.
+ */
+---
+
+<section
+  class="bg-card [&>blockquote]:border-l-primary [&>p]:text-muted-foreground flex flex-col rounded-lg border p-5 [&>*:last-child]:mb-0 [&>blockquote]:mt-auto [&>blockquote]:mb-0 [&>blockquote]:border-l-2 [&>h3]:mt-0 [&>h3]:mb-2 [&>p]:mt-0 [&>p]:mb-4"
+>
+  <slot />
+</section>
