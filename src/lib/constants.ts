@@ -19,6 +19,7 @@ export const NAV_LINKS = [
   { label: 'Work', href: '/work/' },
   { label: 'Experiments', href: '/experiments/' },
   { label: 'Journal', href: '/blog/' },
+  { label: 'Notes', href: '/notes/' },
 ]
 
 // Global
@@ -54,6 +55,12 @@ export const BLOG: Page = {
   DESCRIPTION: 'Notes on AI, engineering, and integrations.',
 }
 
+// Notes Page
+export const NOTES: Page = {
+  TITLE: 'Notes',
+  DESCRIPTION: 'A running log: what I watched, read, and thought.',
+}
+
 // Study Page
 export const STUDIES = [
   {
@@ -64,3 +71,14 @@ export const STUDIES = [
     date: '2014 - 2018',
   },
 ]
+
+export const AMA: Page = {
+  TITLE: 'AMA',
+  DESCRIPTION:
+    'Questions and answers about engineering, AI, and making things.',
+}
+
+export const SITES: Page = {
+  TITLE: 'Sites',
+  DESCRIPTION: 'A personal collection of websites worth spending time with.',
+}

@@ -1,0 +1,128 @@
+---
+import { render, type CollectionEntry } from 'astro:content'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import BottomLayout from '../../layouts/BottomLayout.astro'
+import AskQuestion from '../../components/ama/AskQuestion.astro'
+import { amaDate, getAnswers } from '../../lib/ama'
+export async function getStaticPaths() {
+  const all = await getAnswers()
+  return all.map((answer, i) => ({
+    params: { id: answer.id },
+    props: { answer, all, newer: all[i - 1], older: all[i + 1] },
+  }))
+}
+type Answer = CollectionEntry<'ama'>
+const { answer, all, newer, older } = Astro.props as {
+  answer: Answer
+  all: Answer[]
+  newer?: Answer
+  older?: Answer
+}
+const { Content } = await render(answer)
+---
+
+<BaseLayout
+  title={answer.data.question}
+  description={answer.data.description}
+  ogType="article"
+  publishedTime={answer.data.answeredDate}
+  modifiedTime={answer.data.updatedDate}
+>
+  <main class="min-h-[calc(100dvh-8rem)]">
+    <BottomLayout>
+      <a
+        href="/ama/"
+        class="text-muted-foreground hover:text-primary inline-flex min-h-11 items-center text-sm"
+        >← All questions</a
+      >
+      <div class="mt-6 grid gap-12 lg:grid-cols-[16rem_minmax(0,1fr)]">
+        <aside class="hidden lg:sticky lg:top-24 lg:block lg:self-start">
+          <nav aria-label="Questions">
+            <p class="bento-label mb-3">The conversation</p><ul
+              class="space-y-1"
+            >
+              {
+                all.map((item) => (
+                  <li>
+                    <a
+                      href={`/ama/${item.id}/`}
+                      aria-current={item.id === answer.id ? 'page' : undefined}
+                      class="text-muted-foreground hover:text-primary aria-[current=page]:border-primary aria-[current=page]:text-foreground block border-l-2 border-transparent px-3 py-3 text-sm leading-relaxed"
+                    >
+                      {item.data.question}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+        </aside>
+        <article class="max-w-3xl min-w-0">
+          <p class="bento-label mb-4">
+            AMA {answer.data.draft && '· Draft preview'}
+          </p>
+          <h1
+            class="text-3xl leading-tight font-semibold tracking-tight text-pretty sm:text-4xl"
+          >
+            {answer.data.question}
+          </h1>
+          <div
+            class="text-muted-foreground mt-5 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs"
+          >
+            <p>
+              Asked <time datetime={answer.data.askedDate.toISOString()}
+                >{amaDate(answer.data.askedDate)}</time
+              >
+            </p><p>
+              Answered <time datetime={answer.data.answeredDate.toISOString()}
+                >{amaDate(answer.data.answeredDate)}</time
+              >
+            </p>{
+              answer.data.updatedDate && (
+                <p>
+                  Updated{' '}
+                  <time datetime={answer.data.updatedDate.toISOString()}>
+                    {amaDate(answer.data.updatedDate)}
+                  </time>
+                </p>
+              )
+            }
+          </div>
+          <div
+            class="prose dark:prose-invert mt-8 max-w-none text-lg leading-relaxed break-words"
+          >
+            <Content />
+          </div>
+          <nav
+            aria-label="More answers"
+            class="mt-12 grid gap-3 border-t pt-5 sm:grid-cols-2"
+          >
+            {
+              [
+                { item: newer, label: '← Newer answer' },
+                { item: older, label: 'Older answer →' },
+              ].map(({ item, label }) =>
+                item ? (
+                  <a
+                    href={`/ama/${item.id}/`}
+                    class="hover:border-primary rounded-lg border p-4"
+                  >
+                    <>
+                      <span class="bento-label">{label}</span>
+                      <span class="mt-2 block text-sm">
+                        {item.data.question}
+                      </span>
+                    </>
+                  </a>
+                ) : (
+                  <span />
+                ),
+              )
+            }
+          </nav>
+          <div class="mt-10 border-t pt-6"><AskQuestion /></div>
+        </article>
+      </div>
+    </BottomLayout>
+  </main>
+</BaseLayout>

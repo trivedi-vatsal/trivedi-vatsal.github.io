@@ -27,10 +27,12 @@ function readParam(key: string): string | null {
   return new URLSearchParams(window.location.search).get(key)
 }
 
-function parseView(value: string | null, hasSeries: boolean): BlogView {
+const DEFAULT_VIEW: BlogView = 'date'
+
+function parseView(value: string | null): BlogView {
   if (value === 'date' || value === 'category' || value === 'series')
     return value
-  return hasSeries ? 'series' : 'category'
+  return DEFAULT_VIEW
 }
 
 function parseLayout(value: string | null): BlogLayout {
@@ -43,10 +45,8 @@ export function BlogExplorer({
   initialTag,
   hideViewToggle = Boolean(initialTag),
 }: Props) {
-  const hasSeries = posts.some((post) => Boolean(post.series))
-  const defaultView: BlogView = hasSeries ? 'series' : 'category'
   const [view, setView] = useState<BlogView>(() =>
-    initialTag ? 'date' : parseView(readParam('view'), hasSeries),
+    initialTag ? 'date' : parseView(readParam('view')),
   )
   const [layout, setLayout] = useState<BlogLayout>(() =>
     parseLayout(readParam('layout')),
@@ -61,18 +61,18 @@ export function BlogExplorer({
       setUrlReady(true)
       return
     }
-    setView(parseView(readParam('view'), hasSeries))
+    setView(parseView(readParam('view')))
     setLayout(parseLayout(readParam('layout')))
     setSearch(readParam('search') ?? '')
     setUrlReady(true)
-  }, [hasSeries, initialTag])
+  }, [initialTag])
 
   useEffect(() => {
     if (!urlReady) return
     const params = new URLSearchParams(window.location.search)
 
     if (!hideViewToggle) {
-      if (view === defaultView) params.delete('view')
+      if (view === DEFAULT_VIEW) params.delete('view')
       else params.set('view', view)
     }
 
@@ -85,7 +85,7 @@ export function BlogExplorer({
     const query = params.toString()
     const next = `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`
     window.history.replaceState({}, '', next)
-  }, [view, layout, search, hideViewToggle, defaultView, urlReady])
+  }, [view, layout, search, hideViewToggle, urlReady])
 
   const tags = useMemo(() => getAllTags(posts), [posts])
   const visibleTags = chipsExpanded ? tags : tags.slice(0, CHIP_LIMIT)
