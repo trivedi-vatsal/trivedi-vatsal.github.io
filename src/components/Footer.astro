@@ -1,6 +1,12 @@
 ---
 import { FluidGradientText } from './fluid-gradient-text'
 import { LINKS, NAV_LINKS, SITE } from '../lib/constants'
+import { getSectionCounts, isSectionVisible } from '../lib/sections'
+
+const sectionCounts = await getSectionCounts()
+const navLinks = NAV_LINKS.filter((l) =>
+  isSectionVisible(l.href, sectionCounts),
+)
 
 const elsewhere = [
   { href: LINKS.github, label: 'GitHub' },
@@ -22,7 +28,7 @@ const more = [
     label: 'Source',
     external: true,
   },
-]
+].filter((l) => isSectionVisible(l.href, sectionCounts))
 
 const heading = 'bento-label mb-3'
 const link =
@@ -37,6 +43,7 @@ const link =
       <div class="max-w-sm">
         <a href="/" class="group inline-flex items-center gap-2 font-semibold">
           <span
+            aria-hidden="true"
             class="border-foreground/20 group-hover:border-primary group-hover:text-primary flex size-8 items-center justify-center border font-mono text-sm transition-colors"
             >V</span
           >
@@ -71,7 +78,7 @@ const link =
           <ul>
             <li><a href="/" class={link}>Home</a></li>
             {
-              NAV_LINKS.map((l) => (
+              navLinks.map((l) => (
                 <li>
                   <a href={l.href} class={link}>
                     {l.label}

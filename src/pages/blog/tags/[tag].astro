@@ -8,6 +8,7 @@ import {
   slugifyTag,
   toBlogPostSummary,
 } from '../../../lib/blog'
+import { MIN_TAG_POSTS_TO_INDEX } from '../../../lib/indexing'
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', isListedPost)
@@ -37,11 +38,24 @@ const posts = allPosts.filter((post) =>
   ),
 )
 
-const title = tag
-const description = `Articles about ${tag}`
+const count = `${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`
+const title = `Posts tagged “${tag}”`
+const intro = `${count} tagged “${tag}”.`
+
+/** Meta description: the count, then post titles, cut at a word near 155 characters. */
+function describe(): string {
+  const full = `${count} tagged “${tag}”: ${posts.map((p) => p.title).join('; ')}`
+  if (full.length <= 155) return full
+  return `${full.slice(0, 154).replace(/\s+\S*$/, '')}…`
+}
+const description = describe()
 ---
 
-<BlogPageLayout title={title} description={description}>
+<BlogPageLayout
+  title={title}
+  description={description}
+  noindex={posts.length < MIN_TAG_POSTS_TO_INDEX}
+>
   <Fragment slot="header">
     <nav aria-label="Breadcrumb" class="text-muted-foreground mb-4 text-sm">
       <ol class="flex flex-wrap items-center gap-2">
@@ -63,7 +77,7 @@ const description = `Articles about ${tag}`
     >
       {tag}
     </h1>
-    <p class="text-muted-foreground mt-4">{description}</p>
+    <p class="text-muted-foreground mt-4">{intro}</p>
   </Fragment>
 
   <BlogExplorer client:visible posts={posts} initialTag={slug} hideViewToggle />

@@ -17,6 +17,8 @@ interface Props {
   modifiedTime?: Date
   author?: string
   useTitleTemplate?: boolean
+  /** Keep this page out of search results (links on it are still followed). */
+  noindex?: boolean
 }
 
 const {
@@ -28,7 +30,10 @@ const {
   modifiedTime,
   author,
   useTitleTemplate = true,
+  noindex = false,
 } = Astro.props
+
+const robots = noindex ? 'noindex, follow' : 'index, follow'
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
 const pageTitle = formatPageTitle(title, useTitleTemplate)
@@ -45,8 +50,8 @@ const ogImage =
 ---
 
 <meta charset="utf-8" />
-<meta name="robots" content="index, follow" />
-<meta name="googlebot" content="index, follow" />
+<meta name="robots" content={robots} />
+<meta name="googlebot" content={robots} />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="generator" content={Astro.generator} />
 <link rel="canonical" href={canonicalURL} />

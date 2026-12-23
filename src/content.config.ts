@@ -17,7 +17,10 @@ const blog = defineCollection({
     updatedDate: z.coerce.date().optional(),
     draft: z.boolean().default(false),
     tags: z.array(z.string()).default([]),
-    author: z.string().default('trivedi-vatsal'),
+    /** Defaults to SITE.AUTHOR. */
+    author: z.string().optional(),
+    /** Shorter title for search results and the browser tab; the page keeps `title`. */
+    seoTitle: z.string().optional(),
     heroImage: z.string().optional(),
     heroAlt: z.string().optional(),
     series: z

@@ -27,7 +27,8 @@ export const SITE: Site = {
   TITLE: 'Vatsal Trivedi',
   DESCRIPTION:
     'Engineer in Bengaluru. AI platforms, enterprise integrations, and small tools that ship.',
-  AUTHOR: 'trivedi-vatsal',
+  AUTHOR: 'Vatsal Trivedi',
+  HANDLE: 'trivedi-vatsal',
 }
 
 export const EXPERIMENTS_PAGE: Page = {

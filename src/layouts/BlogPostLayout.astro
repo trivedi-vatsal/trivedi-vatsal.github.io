@@ -2,10 +2,9 @@
 import { getCollection, render } from 'astro:content'
 import type { CollectionEntry } from 'astro:content'
 import BlogPageLayout from './BlogPageLayout.astro'
-import { ShareMenu } from '../components/share-menu'
-import { TOCInline } from '../components/toc-inline'
+import ShareMenu from '../components/ShareMenu.astro'
+import TOCInline from '../components/TOCInline.astro'
 import { TOCMinimap } from '../components/toc-minimap'
-import { Toaster } from '../components/ui/sonner'
 import { SITE } from '../lib/constants'
 import { ogImageUrlForPath } from '../lib/og-image-url'
 import {
@@ -65,7 +64,7 @@ const jsonLd = blogPostingJsonLd({
 ---
 
 <BlogPageLayout
-  title={post.data.title}
+  title={post.data.seoTitle ?? post.data.title}
   description={post.data.description}
   ogImage={ogImage}
   ogType="article"
@@ -99,7 +98,7 @@ const jsonLd = blogPostingJsonLd({
         {post.data.title}
       </h1>
       <div class="shrink-0 pt-1">
-        <ShareMenu client:idle title={post.data.title} url={shareUrl} />
+        <ShareMenu title={post.data.title} url={shareUrl} />
       </div>
     </div>
     <div
@@ -140,7 +139,7 @@ const jsonLd = blogPostingJsonLd({
           {post.data.tags.map((tag) => (
             <a
               href={`/blog/tags/${slugifyTag(tag)}/`}
-              class="bg-secondary text-secondary-foreground hover:bg-primary/10 hover:text-primary rounded-md px-2 py-0.5 text-xs transition-colors"
+              class="bg-secondary text-secondary-foreground hover:bg-primary/10 hover:text-primary inline-flex min-h-6 items-center rounded-md px-2 text-xs transition-colors"
             >
               {tag}
             </a>
@@ -153,7 +152,7 @@ const jsonLd = blogPostingJsonLd({
   {
     toc.length > 0 && (
       <div class="mb-8 lg:hidden">
-        <TOCInline client:visible items={toc} />
+        <TOCInline items={toc} />
       </div>
     )
   }
@@ -173,10 +172,10 @@ const jsonLd = blogPostingJsonLd({
         aria-label="Table of contents"
       >
         <div class="pointer-events-auto">
-          <TOCMinimap client:idle items={toc} />
+          {/* Shown only from lg up, so only load it there. */}
+          <TOCMinimap client:media="(min-width: 1024px)" items={toc} />
         </div>
       </aside>
     )
   }
-  <Toaster client:idle />
 </BlogPageLayout>

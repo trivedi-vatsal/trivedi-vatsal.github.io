@@ -1,0 +1,147 @@
+---
+// Share menu for posts. A native <details> dropdown with one small script,
+// in place of a React island, so post pages hydrate less on load.
+import { EllipsisIcon, LinkIcon, ShareIcon } from 'lucide-react'
+import { buttonVariants } from './ui/button'
+import { cn } from '../lib/utils'
+
+interface Props {
+  /** Title passed to the native share sheet. */
+  title: string
+  /** Absolute URL to share. */
+  url: string
+}
+
+const { title, url } = Astro.props
+const encoded = encodeURIComponent(url)
+const item =
+  'hover:bg-accent focus-visible:bg-accent flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm outline-none [&_svg]:size-4 [&_svg]:shrink-0'
+---
+
+<div class="relative" data-share-root>
+  <details class="relative" data-share-menu>
+    <summary
+      aria-label="Share post"
+      class={cn(
+        buttonVariants({ variant: 'outline', size: 'icon-sm' }),
+        'cursor-pointer list-none [&::-webkit-details-marker]:hidden',
+      )}
+    >
+      <ShareIcon aria-hidden="true" />
+    </summary>
+    <div
+      class="bg-popover text-popover-foreground absolute right-0 z-50 mt-2 w-max min-w-44 rounded-md border p-1 shadow-md"
+    >
+      <button type="button" class={item} data-share-copy={url}>
+        <LinkIcon aria-hidden="true" />
+        Copy link
+      </button>
+      <a
+        class={item}
+        href={`https://x.com/intent/tweet?url=${encoded}`}
+        target="_blank"
+        rel="noopener"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="m22.991 23-8.533-12.612L22.42 1h-2.77l-6.422 7.575L8.105 1H1.123l8.225 12.158L1 23h2.77l6.81-8.03L16.015 23H23zM7.193 2.769l12.49 18.462h-2.76L4.43 2.769z"
+            fill="currentColor"></path>
+        </svg>
+        Share on X
+      </a>
+      <a
+        class={item}
+        href={`https://www.linkedin.com/sharing/share-offsite?url=${encoded}`}
+        target="_blank"
+        rel="noopener"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M22.274 0H1.728C.692 0 0 .685 0 1.715v20.569C0 23.316.864 24 1.727 24h20.546C23.31 24 24 23.315 24 22.285V1.716C24.001.684 23.31 0 22.274 0M7.08 20.4H3.454V8.915h3.625zM5.352 7.371c-1.209 0-2.07-.856-2.07-2.056s.863-2.059 2.07-2.059c1.21 0 2.073.859 2.073 2.059S6.388 7.37 5.352 7.37M20.548 20.4h-3.626v-5.485c0-1.371 0-3.087-1.9-3.087-1.898 0-2.073 1.372-2.073 2.916V20.4H9.325V8.915h3.454v1.541c.69-1.2 2.073-1.885 3.453-1.885 3.627 0 4.316 2.4 4.316 5.485z"
+            fill="currentColor"></path>
+        </svg>
+        Share on LinkedIn
+      </a>
+      <button
+        type="button"
+        class={item}
+        data-share-native
+        data-title={title}
+        data-url={url}
+        hidden
+      >
+        <EllipsisIcon aria-hidden="true" />
+        Other app
+      </button>
+    </div>
+  </details>
+  <!-- Outside <details>, so it stays visible (and announced) after the menu closes. -->
+  <span
+    class="bg-popover text-popover-foreground pointer-events-none absolute top-full right-0 z-50 mt-2 rounded-md border px-2 py-1 text-xs whitespace-nowrap shadow-md empty:hidden"
+    aria-live="polite"
+    data-share-status></span>
+</div>
+
+<script>
+  // Delegated listeners, so they keep working after view transitions.
+  const menus = () =>
+    document.querySelectorAll<HTMLDetailsElement>('details[data-share-menu]')
+
+  function close(menu: HTMLDetailsElement, focusSummary = false) {
+    menu.open = false
+    if (focusSummary) menu.querySelector('summary')?.focus()
+  }
+
+  document.addEventListener('click', async (event) => {
+    const target = event.target as Element | null
+    if (!target) return
+
+    // Clicking outside an open menu closes it.
+    for (const menu of menus()) {
+      if (menu.open && !menu.contains(target)) close(menu)
+    }
+
+    const copy = target.closest<HTMLButtonElement>('[data-share-copy]')
+    if (copy) {
+      const menu = copy.closest<HTMLDetailsElement>('details[data-share-menu]')
+      const status = copy
+        .closest('[data-share-root]')
+        ?.querySelector('[data-share-status]')
+      try {
+        await navigator.clipboard.writeText(copy.dataset.shareCopy ?? '')
+        if (status) status.textContent = 'Link copied'
+      } catch {
+        if (status) status.textContent = 'Could not copy the link'
+      }
+      if (menu) close(menu, true)
+      window.setTimeout(() => status && (status.textContent = ''), 2000)
+      return
+    }
+
+    const native = target.closest<HTMLButtonElement>('[data-share-native]')
+    if (native) {
+      const menu = native.closest<HTMLDetailsElement>(
+        'details[data-share-menu]',
+      )
+      if (menu) close(menu)
+      navigator
+        .share({ title: native.dataset.title, url: native.dataset.url })
+        .catch(() => {})
+    }
+  })
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return
+    for (const menu of menus()) {
+      if (menu.open) close(menu, true)
+    }
+  })
+
+  // Show "Other app" only where the Web Share API exists.
+  document.addEventListener('astro:page-load', () => {
+    const canShare = 'share' in navigator
+    document
+      .querySelectorAll<HTMLButtonElement>('[data-share-native]')
+      .forEach((button) => (button.hidden = !canShare))
+  })
+</script>

@@ -9,7 +9,6 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from '@/components/ui/collapsible'
-import { Separator } from '@/components/ui/separator'
 import type { ChevronsUpDownIconHandle } from '@/components/chevrons-up-down-icon'
 import { ChevronsUpDownIcon } from '@/components/chevrons-up-down-icon'
 import { BriefcaseBusinessIcon } from 'lucide-react'
@@ -124,12 +123,16 @@ export function ExperienceItem({ experience }: ExperienceItemProps) {
         </h3>
 
         {experience.isCurrentEmployer && (
-          <span
-            className="relative flex items-center justify-center"
-            aria-label="Current Employer"
-          >
-            <span className="bg-primary absolute inline-flex size-3 animate-ping rounded-full opacity-50" />
-            <span className="bg-primary relative inline-flex size-2 rounded-full" />
+          <span className="relative flex items-center justify-center">
+            <span
+              aria-hidden="true"
+              className="bg-primary absolute inline-flex size-3 animate-ping rounded-full opacity-50"
+            />
+            <span
+              aria-hidden="true"
+              className="bg-primary relative inline-flex size-2 rounded-full"
+            />
+            <span className="sr-only">Current employer</span>
           </span>
         )}
       </div>
@@ -204,20 +207,20 @@ export function ExperiencePositionItem({
 
           <dl className="text-muted-foreground relative z-1 flex items-center gap-2 pl-9 text-sm">
             {position.employmentType && (
-              <>
-                <div>
-                  <dt className="sr-only">Employment Type</dt>
-                  <dd>{position.employmentType}</dd>
-                </div>
-
-                <Separator
-                  className="data-vertical:h-4 data-vertical:self-center"
-                  orientation="vertical"
-                />
-              </>
+              <div>
+                <dt className="sr-only">Employment Type</dt>
+                <dd>{position.employmentType}</dd>
+              </div>
             )}
 
-            <div>
+            {/* Divider is a border, not an element: <dl> may only contain dt, dd and div. */}
+            <div
+              className={
+                position.employmentType
+                  ? 'border-border border-l pl-2 leading-4'
+                  : undefined
+              }
+            >
               <dt className="sr-only">Employment Period</dt>
               <dd className="flex items-center gap-0.5 tabular-nums">
                 <span>{start}</span>

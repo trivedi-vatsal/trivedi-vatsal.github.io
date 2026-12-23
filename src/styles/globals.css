@@ -235,8 +235,9 @@
     --card-foreground: 24 10% 8%;
     --popover: 40 25% 99%;
     --popover-foreground: 24 10% 8%;
-    /* Signature orange, saturation kept under 80% */
-    --primary: 22 74% 48%;
+    /* Signature orange, saturation kept under 80%. Lightness 39% keeps it at
+       4.5:1 or better as text on every light surface and behind white text. */
+    --primary: 22 74% 39%;
     --primary-foreground: 40 30% 98%;
     --secondary: 32 12% 93%;
     --secondary-foreground: 24 10% 12%;
@@ -248,7 +249,7 @@
     --destructive-foreground: 60 9.1% 97.8%;
     --border: 30 8% 86%;
     --input: 30 8% 86%;
-    --ring: 22 74% 48%;
+    --ring: 22 74% 39%;
     --line: 30 8% 86%;
     --radius: 1rem;
     --tile-radius: 1rem;
@@ -635,12 +636,9 @@
     transform: translateX(4px);
   }
 
+  /* Text stays at full opacity: at 55% the orange labels fell to 2–2.7:1.
+     The class is kept so the reduced-motion rules below still apply. */
   .bento-wake-fade {
-    opacity: 0.55;
-  }
-
-  .bento-tile:hover .bento-wake-fade,
-  .group:hover .bento-wake-fade {
     opacity: 1;
   }
 
@@ -683,6 +681,9 @@
     transform: translateY(-3px) scale(1.04);
   }
 
+  /* The Contact tile keeps the original bright orange in the light theme
+     (set in ContactTile.astro), since --primary is darker there now. Dark
+     text on it is 4.65:1 in light and 5.8:1 in dark. */
   .contact-tile,
   .contact-tile .bento-arrow,
   .contact-tile:hover .bento-arrow {
@@ -693,8 +694,9 @@
     box-shadow: 0 18px 44px -20px hsl(22 70% 40% / 0.55);
   }
 
+  /* Full strength: at 78% the line fell below 4.5:1. */
   .contact-tile p {
-    color: hsl(24 12% 10% / 0.78);
+    color: inherit;
   }
 }
 
@@ -885,6 +887,37 @@
 .mermaid-figure.is-fullscreen .mermaid-controls {
   right: max(0.5rem, env(safe-area-inset-right));
   bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Phones: controls sit in a row under the diagram instead of covering it. */
+@media (max-width: 639px) {
+  .mermaid-figure:not(.is-fullscreen) .mermaid-viewport {
+    padding-bottom: 0.75rem;
+  }
+
+  .mermaid-figure:not(.is-fullscreen) .mermaid-controls {
+    position: static;
+    display: flex;
+    justify-content: flex-end;
+    border-width: 1px 0 0;
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .mermaid-figure:not(.is-fullscreen) .mermaid-pad {
+    grid-template-columns: repeat(7, 2rem);
+    grid-template-rows: 2rem;
+  }
+
+  .mermaid-figure:not(.is-fullscreen) .mermaid-pad > span {
+    display: none;
+  }
+}
+
+.mermaid-viewport:focus-visible {
+  @apply outline-ring outline-2 -outline-offset-2;
 }
 
 html.mermaid-lock,
