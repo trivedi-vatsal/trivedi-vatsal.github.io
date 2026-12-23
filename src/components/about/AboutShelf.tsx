@@ -26,7 +26,7 @@ const COVERS = [
     height: 'h-[11.5rem] sm:h-[13.5rem]',
   },
   {
-    face: 'bg-[#c56a32] text-[#fff7ef]',
+    face: 'bg-[#9e4f1d] text-[#fff7ef]',
     stripe: 'bg-[#1c1814]',
     height: 'h-[12.5rem] sm:h-[14.5rem]',
   },
@@ -46,7 +46,7 @@ const COVERS = [
     height: 'h-[11rem] sm:h-[13rem]',
   },
   {
-    face: 'bg-[#c56a32] text-[#fff7ef]',
+    face: 'bg-[#9e4f1d] text-[#fff7ef]',
     stripe: 'bg-[#efe6da]',
     height: 'h-[12rem] sm:h-[14rem]',
   },
@@ -135,7 +135,6 @@ export function AboutShelf({ items, className }: Props) {
                     'hover:-translate-y-3 focus-visible:-translate-y-3',
                     lean,
                   )}
-                  aria-label={`${item.title} by ${item.author}`}
                 >
                   <span
                     className={cn(
@@ -152,14 +151,18 @@ export function AboutShelf({ items, className }: Props) {
                       )}
                       aria-hidden="true"
                     />
-                    <span className="font-mono text-[0.55rem] tracking-[0.14em] uppercase opacity-60">
+                    <span
+                      className="font-mono text-[0.55rem] tracking-[0.14em] uppercase opacity-90"
+                      aria-hidden="true"
+                    >
                       {item.category}
                     </span>
                     <span className="mt-auto min-w-0 space-y-1 overflow-hidden">
                       <span className="line-clamp-4 block text-[0.72rem] leading-[1.15] font-semibold tracking-tight break-words hyphens-auto sm:text-[0.8rem]">
                         {item.title}
                       </span>
-                      <span className="line-clamp-1 block truncate text-[0.6rem] leading-snug opacity-70">
+                      <span className="line-clamp-1 block truncate text-[0.6rem] leading-snug opacity-90">
+                        <span className="sr-only">by </span>
                         {item.author}
                       </span>
                     </span>

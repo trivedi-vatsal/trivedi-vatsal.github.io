@@ -14,6 +14,7 @@ interface Props {
   modifiedTime?: Date
   author?: string
   useTitleTemplate?: boolean
+  noindex?: boolean
 }
 
 const {
@@ -25,6 +26,7 @@ const {
   modifiedTime,
   author,
   useTitleTemplate,
+  noindex,
 } = Astro.props
 ---
 
@@ -39,6 +41,7 @@ const {
       modifiedTime={modifiedTime}
       author={author}
       useTitleTemplate={useTitleTemplate}
+      noindex={noindex}
     />
     <ClientRouter />
     {

@@ -11,9 +11,18 @@ import {
 import { StackFolders } from '../components/about/StackFolders'
 import { AboutShelf } from '../components/about/AboutShelf'
 import { LocationMap } from '../components/about/LocationMap'
+import { profilePageJsonLd } from '../lib/seo'
+
+const site = Astro.site ?? 'https://vatsal.xyz'
+const profileJsonLd = profilePageJsonLd(site, new URL('/about/', site).href)
 ---
 
 <BaseLayout title={ABOUT.TITLE} description={ABOUT.DESCRIPTION}>
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(profileJsonLd)}
+  />
   <main class="about-page relative w-full" transition:animate="fade">
     {/* Bio — two columns: portrait + reading */}
     <section

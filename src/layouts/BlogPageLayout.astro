@@ -11,6 +11,7 @@ interface Props {
   publishedTime?: Date
   modifiedTime?: Date
   author?: string
+  noindex?: boolean
 }
 
 const {
@@ -21,6 +22,7 @@ const {
   publishedTime,
   modifiedTime,
   author,
+  noindex,
 } = Astro.props
 ---
 
@@ -32,6 +34,7 @@ const {
   publishedTime={publishedTime}
   modifiedTime={modifiedTime}
   author={author}
+  noindex={noindex}
 >
   <slot name="head" slot="head" />
   <main

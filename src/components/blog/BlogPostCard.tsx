@@ -90,7 +90,7 @@ export function BlogPostCard({ post, layout, className }: Props) {
           {post.tags[0] && (
             <a
               href={`/blog/tags/${slugifyTag(post.tags[0])}/`}
-              className="hover:text-primary font-medium tracking-wide uppercase"
+              className="hover:text-primary -my-1 inline-flex min-h-6 min-w-6 items-center justify-center font-medium tracking-wide uppercase"
             >
               {post.tags[0]}
             </a>
@@ -144,7 +144,7 @@ export function BlogPostCard({ post, layout, className }: Props) {
             <a
               key={tag}
               href={`/blog/tags/${slugifyTag(tag)}/`}
-              className="bg-secondary text-secondary-foreground hover:bg-primary/10 hover:text-primary rounded-md px-2 py-0.5 text-[11px] transition-colors"
+              className="bg-secondary text-secondary-foreground hover:bg-primary/10 hover:text-primary inline-flex min-h-6 items-center rounded-md px-2 text-[11px] transition-colors"
             >
               {tag}
             </a>

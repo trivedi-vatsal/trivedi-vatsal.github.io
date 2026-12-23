@@ -52,7 +52,6 @@ export function ConstraintList({ onPick }: { onPick?: () => void }) {
             <button
               key={r.s}
               type="button"
-              aria-label={nameOf(r.s)}
               aria-pressed={r.s === key}
               onClick={() => pick(r.s)}
               className={cn(

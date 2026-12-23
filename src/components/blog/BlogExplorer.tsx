@@ -124,10 +124,16 @@ export function BlogExplorer({
         hideViewToggle={hideViewToggle}
       />
 
+      <p className="sr-only" aria-live="polite" aria-atomic="true">
+        {search || activeTag
+          ? `${filtered.length} ${filtered.length === 1 ? 'post' : 'posts'} found`
+          : ''}
+      </p>
+
       {!initialTag && tags.length > 0 && (
         <div
           className="flex flex-wrap gap-2"
-          role="list"
+          role="group"
           aria-label="Filter by tag"
         >
           {visibleTags.map(({ tag, slug, count }) => {
@@ -136,7 +142,7 @@ export function BlogExplorer({
               <button
                 key={slug}
                 type="button"
-                role="listitem"
+                aria-pressed={isActive}
                 onClick={() =>
                   setActiveTag((current) =>
                     current === slug || current === tag ? undefined : slug,

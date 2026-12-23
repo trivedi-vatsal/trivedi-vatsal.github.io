@@ -1,0 +1,42 @@
+---
+// Collapsible table of contents for narrow screens. Plain <details>, so it
+// ships no JavaScript; the page's smooth scrolling handles the jumps.
+import { ChevronDownIcon, TextIcon } from 'lucide-react'
+import type { TOCItemType } from './toc-minimap'
+
+interface Props {
+  items: TOCItemType[]
+}
+
+const { items } = Astro.props
+---
+
+{
+  items.length > 0 && (
+    <details class="bg-card not-prose group/inline-toc rounded-xl border font-sans">
+      <summary class="hover:bg-muted/50 focus-visible:ring-ring/50 flex w-full cursor-pointer list-none items-center gap-2 rounded-xl py-2.5 pr-2 pl-4 text-sm font-medium transition-colors outline-none group-open/inline-toc:rounded-b-none focus-visible:ring-2 [&::-webkit-details-marker]:hidden">
+        <TextIcon className="size-4 -translate-x-0.5" aria-hidden="true" />
+        On this page
+        <span class="text-muted-foreground ml-auto shrink-0">
+          <ChevronDownIcon
+            className="size-4 transition-transform duration-150 group-open/inline-toc:rotate-180"
+            aria-hidden="true"
+          />
+        </span>
+      </summary>
+      <ul class="flex flex-col px-4 pb-2">
+        {items.map((item) => (
+          <li class="flex py-1">
+            <a
+              href={item.url}
+              data-depth={item.depth}
+              class="text-muted-foreground hover:text-accent-foreground text-sm transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-8"
+            >
+              {item.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )
+}

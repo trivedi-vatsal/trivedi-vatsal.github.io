@@ -191,6 +191,10 @@
     const viewport = viewportOf(figure)
     if (!baseW || !viewport) return 1
     const fit = Math.min(1, availableWidth(viewport) / baseW)
+    // On phones, show the whole diagram; fullscreen and zoom are there for detail.
+    if (window.matchMedia('(max-width: 639px)').matches) {
+      return Math.max(ZOOM_MIN, fit)
+    }
     return fit >= 0.85 ? fit : 1
   }
 
@@ -309,6 +313,10 @@
     if (!viewport) {
       viewport = document.createElement('div')
       viewport.className = 'mermaid-viewport'
+      // Scrollable, so it must be reachable by keyboard.
+      viewport.tabIndex = 0
+      viewport.setAttribute('role', 'region')
+      viewport.setAttribute('aria-label', 'Diagram')
       pre.replaceWith(viewport)
       viewport.append(pre)
       frames.observe(viewport)
@@ -372,14 +380,41 @@
     })
   }
 
-  run()
+  // Load Mermaid only when a diagram comes near the viewport, so it doesn't
+  // compete with the rest of the page on load.
+  let rendered = false
+  let nearby: IntersectionObserver | undefined
+
+  function scheduleRender() {
+    nearby?.disconnect()
+    rendered = false
+    const figures = [...document.querySelectorAll('.mermaid-figure')]
+    if (figures.length === 0) return
+    if (!('IntersectionObserver' in window)) {
+      rendered = true
+      run()
+      return
+    }
+    nearby = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return
+        nearby?.disconnect()
+        rendered = true
+        run()
+      },
+      { rootMargin: '800px 0px' },
+    )
+    figures.forEach((figure) => nearby?.observe(figure))
+  }
+
+  scheduleRender()
 
   let theme = document.documentElement.classList.contains('dark')
   const observer = new MutationObserver(() => {
     const next = document.documentElement.classList.contains('dark')
     if (next === theme) return
     theme = next
-    run()
+    if (rendered) run()
   })
   observer.observe(document.documentElement, {
     attributes: true,
@@ -388,7 +423,7 @@
 
   document.addEventListener('astro:after-swap', () => {
     document.documentElement.classList.remove('mermaid-lock')
-    run()
+    scheduleRender()
   })
 
   document.addEventListener('keydown', (event) => {

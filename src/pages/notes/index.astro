@@ -68,7 +68,11 @@ const tile =
   'group/tile whitespace-nowrap bg-card hover:border-foreground/30 aria-pressed:border-primary aria-pressed:bg-primary/5 flex items-start gap-2.5 rounded-lg border p-2.5 text-left transition-colors'
 ---
 
-<BaseLayout title={NOTES.TITLE} description={NOTES.DESCRIPTION}>
+<BaseLayout
+  title={NOTES.TITLE}
+  description={NOTES.DESCRIPTION}
+  noindex={notes.length === 0}
+>
   <main
     class="flex min-h-[calc(100dvh-8rem)] flex-auto flex-col"
     transition:animate="fade"
@@ -79,9 +83,13 @@ const tile =
       >
         <h1 class="text-3xl font-semibold tracking-tight">
           {NOTES.TITLE}
-          <span class="text-muted-foreground ml-1 font-mono text-sm font-normal"
-            >{notes.length}</span
-          >
+          {
+            notes.length > 0 && (
+              <span class="text-muted-foreground ml-1 font-mono text-sm font-normal">
+                {notes.length}
+              </span>
+            )
+          }
         </h1>
         <p class="text-muted-foreground text-sm">{NOTES.DESCRIPTION}</p>
       </div>

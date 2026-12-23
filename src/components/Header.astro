@@ -3,7 +3,13 @@ import { MenuIcon, XIcon } from 'lucide-react'
 import { buttonVariants } from '../components/ui/button'
 import { ModeToggle } from '../components/ui/ThemeToggle'
 import { NAV_LINKS } from '../lib/constants'
+import { getSectionCounts, isSectionVisible } from '../lib/sections'
 import { cn } from '../lib/utils'
+
+const sectionCounts = await getSectionCounts()
+const navLinks = NAV_LINKS.filter((link) =>
+  isSectionVisible(link.href, sectionCounts),
+)
 
 const pathname = Astro.url.pathname
 const isActive = (href: string) =>
@@ -34,9 +40,9 @@ const isActive = (href: string) =>
     <a
       href="/"
       class="group flex shrink-0 items-center gap-2 font-semibold tracking-tight"
-      aria-label="Vatsal Trivedi home"
     >
       <span
+        aria-hidden="true"
         class="border-foreground/20 group-hover:border-primary group-hover:text-primary flex h-9 w-9 items-center justify-center border font-mono text-sm transition-colors sm:h-8 sm:w-8"
       >
         V
@@ -52,7 +58,7 @@ const isActive = (href: string) =>
         class="hidden min-w-0 items-center gap-0.5 sm:flex sm:gap-1"
       >
         {
-          NAV_LINKS.map((link) => (
+          navLinks.map((link) => (
             <a
               href={link.href}
               aria-current={isActive(link.href) ? 'page' : undefined}
@@ -93,7 +99,7 @@ const isActive = (href: string) =>
     <nav aria-label="Main navigation (mobile)" class="px-3 pt-2 pb-4">
       <ul>
         {
-          NAV_LINKS.map((link, i) => (
+          navLinks.map((link, i) => (
             <li>
               <a
                 href={link.href}

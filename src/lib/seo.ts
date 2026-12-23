@@ -1,14 +1,27 @@
-import { LINKS, SITE } from './constants'
+import { EXPERIENCE, LINKS, SITE, STUDIES } from './constants'
+import { resume } from './resume'
+
+/** Search results show about 60 characters of a title. */
+const MAX_TITLE_LENGTH = 60
 
 export function formatPageTitle(title?: string, useTemplate = true): string {
   if (!title) return SITE.TITLE
   if (!useTemplate || title.includes(SITE.TITLE)) return title
-  return `${title} | ${SITE.TITLE}`
+  const full = `${title} | ${SITE.TITLE}`
+  return full.length <= MAX_TITLE_LENGTH ? full : title
 }
 
 function originFrom(siteUrl: URL | string): string {
   return String(siteUrl).replace(/\/$/, '')
 }
+
+const currentRole = EXPERIENCE.find((job) => job.current)
+
+/** Focus areas from resume.json, used as knowsAbout. */
+const KNOWS_ABOUT = String(resume.basics.focusAreas ?? '')
+  .split('·')
+  .map((area) => area.trim())
+  .filter(Boolean)
 
 export function siteGraphJsonLd(siteUrl: URL | string) {
   const origin = originFrom(siteUrl)
@@ -29,10 +42,30 @@ export function siteGraphJsonLd(siteUrl: URL | string) {
       {
         '@type': 'Person',
         '@id': personId,
-        name: 'Vatsal Trivedi',
-        alternateName: SITE.AUTHOR,
+        name: SITE.AUTHOR,
+        alternateName: SITE.HANDLE,
         url: `${origin}/`,
-        jobTitle: 'Principal Engineer',
+        description: SITE.DESCRIPTION,
+        image: resume.basics.image,
+        jobTitle: currentRole?.position ?? 'Principal Engineer',
+        ...(currentRole && {
+          worksFor: { '@type': 'Organization', name: currentRole.company },
+        }),
+        homeLocation: {
+          '@type': 'Place',
+          name: 'Bengaluru, India',
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: 'Bengaluru',
+            addressCountry: 'IN',
+          },
+        },
+        alumniOf: STUDIES.map((study) => ({
+          '@type': 'CollegeOrUniversity',
+          name: study.institution,
+          url: study.link,
+        })),
+        ...(KNOWS_ABOUT.length && { knowsAbout: KNOWS_ABOUT }),
         sameAs: [
           LINKS.github,
           LINKS.linkedin,
@@ -43,6 +76,19 @@ export function siteGraphJsonLd(siteUrl: URL | string) {
         ],
       },
     ],
+  }
+}
+
+/** Marks a page (the About page) as the main page about the site's Person. */
+export function profilePageJsonLd(siteUrl: URL | string, pageUrl: string) {
+  const origin = originFrom(siteUrl)
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    '@id': `${pageUrl}#profile`,
+    url: pageUrl,
+    mainEntity: { '@id': `${origin}/#person` },
+    isPartOf: { '@id': `${origin}/#website` },
   }
 }
 
