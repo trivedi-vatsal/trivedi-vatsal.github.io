@@ -22,7 +22,7 @@ function ThemeToggleButton() {
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       className={cn(
         buttonVariants({ variant: 'ghost', size: 'icon-sm' }),
-        'shrink-0',
+        'size-10 shrink-0 sm:size-8',
       )}
     >
       {mounted ? (

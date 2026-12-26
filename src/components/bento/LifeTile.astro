@@ -15,7 +15,7 @@ import { LIFE } from '../../lib/portfolio'
     >
       {LIFE.title}
     </h2>
-    <ul class="mt-5 grid grid-cols-2 gap-3">
+    <ul class="mt-5 grid grid-cols-[auto_minmax(0,1fr)] gap-3 lg:grid-cols-2">
       {
         LIFE.interests.map((interest, i) => (
           <li>
@@ -23,7 +23,7 @@ import { LIFE } from '../../lib/portfolio'
               href={interest.href}
               target={interest.external ? '_blank' : undefined}
               rel={interest.external ? 'noopener noreferrer' : undefined}
-              class="hover:text-primary bento-wake bento-wake-up group/life flex items-start gap-2.5 text-lg font-medium tracking-tight transition-colors sm:text-xl"
+              class="hover:text-primary bento-wake bento-wake-up group/life flex items-start gap-2.5 text-lg font-medium tracking-tight transition-colors lg:text-xl"
               style={`--wake-delay: ${i * 40}ms`}
             >
               <span

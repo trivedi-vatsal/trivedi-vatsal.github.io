@@ -106,7 +106,7 @@ export function AboutShelf({ items, className }: Props) {
                 aria-selected={active}
                 onClick={() => setFilter(item.id)}
                 className={cn(
-                  'font-mono text-[0.65rem] tracking-[0.14em] uppercase transition-colors',
+                  '-my-2 py-2 font-mono text-[0.65rem] tracking-[0.14em] uppercase transition-colors',
                   active
                     ? 'text-foreground underline underline-offset-4'
                     : 'text-muted-foreground hover:text-foreground',

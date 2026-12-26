@@ -627,6 +627,13 @@
     transform: translateY(0);
   }
 
+  /* Touch screens never hover, so the text would rest 3px too low. */
+  @media (hover: none) {
+    .bento-wake-up {
+      transform: none;
+    }
+  }
+
   .bento-wake-x {
     transform: translateX(0);
   }
@@ -738,7 +745,7 @@
     letter-spacing: inherit !important;
   }
 
-  .bento-wake-mark,
+  /* Not .bento-wake-mark: those numbers sit over text and stay hidden. */
   .bento-wake-fade {
     opacity: 1 !important;
   }
