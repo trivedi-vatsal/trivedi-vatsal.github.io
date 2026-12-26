@@ -176,7 +176,7 @@ export function ExperiencePositionItem({
       disabled={!position.description}
       asChild
     >
-      <div className="last:before:bg-background relative last:before:absolute last:before:h-full last:before:w-4">
+      <div className="relative">
         <CollapsibleTrigger
           className={cn(
             'group/experience-position not-prose block w-full text-left select-none',

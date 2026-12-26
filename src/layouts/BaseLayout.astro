@@ -4,6 +4,7 @@ import HeadSEO from '../components/HeadSEO.astro'
 import Footer from '../components/Footer.astro'
 import Header from '../components/Header.astro'
 import GoogleAnalytics from '../components/GoogleAnalytics.astro'
+import { Snowfall } from '../components/festive/Snowfall'
 
 interface Props {
   title?: string | undefined
@@ -65,5 +66,6 @@ const {
       </div>
       <Footer />
     </div>
+    <Snowfall transition:persist client:idle />
   </body>
 </html>
