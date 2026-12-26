@@ -938,3 +938,26 @@ html.mermaid-lock body {
 .mermaid-figure .messageText {
   font-family: var(--font-mono), ui-monospace, monospace;
 }
+
+/* Holiday cursor (Dec 1 – Jan 15): one candy-stripe arrow everywhere, links
+   included. html[data-festive] is set by the inline script in Header.astro.
+   Mouse/trackpad only; text fields keep their caret. */
+@media (pointer: fine) {
+  html[data-festive],
+  html[data-festive] body,
+  html[data-festive]
+    :is(
+      a[href],
+      button,
+      [role='button'],
+      summary,
+      label[for],
+      select,
+      [popovertarget],
+      [class*='cursor-pointer']
+    ):not(:disabled) {
+    cursor:
+      url('/festive/cursor.svg') 3 2,
+      auto;
+  }
+}

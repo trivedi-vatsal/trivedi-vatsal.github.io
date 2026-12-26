@@ -2,6 +2,7 @@
 import { MenuIcon, XIcon } from 'lucide-react'
 import { buttonVariants } from '../components/ui/button'
 import { ModeToggle } from '../components/ui/ThemeToggle'
+import { SnowToggle } from '../components/festive/SnowToggle'
 import { NAV_LINKS } from '../lib/constants'
 import { getSectionCounts, isSectionVisible } from '../lib/sections'
 import { cn } from '../lib/utils'
@@ -25,6 +26,14 @@ const isActive = (href: string) =>
     const isDark =
       theme === 'dark' || ((theme === 'system' || theme == null) && prefersDark)
     document.documentElement.classList.toggle('dark', isDark)
+
+    // Holiday season (Dec 1 – Jan 15): show festive bits like the logo hat.
+    // Same window as src/components/festive/festive.ts.
+    const now = new Date()
+    const m = now.getMonth()
+    const d = now.getDate()
+    const festive = (m === 11 && d >= 1) || (m === 0 && d <= 15)
+    document.documentElement.toggleAttribute('data-festive', festive)
   }
 
   applyTheme()
@@ -43,9 +52,33 @@ const isActive = (href: string) =>
     >
       <span
         aria-hidden="true"
-        class="border-foreground/20 group-hover:border-primary group-hover:text-primary flex h-9 w-9 items-center justify-center border font-mono text-sm transition-colors sm:h-8 sm:w-8"
+        class="border-foreground/20 group-hover:border-primary group-hover:text-primary relative flex h-9 w-9 items-center justify-center border font-mono text-sm transition-colors sm:h-8 sm:w-8"
       >
         V
+        <svg
+          class="festive-hat pointer-events-none absolute -top-[10px] -left-[11px] w-[26px]"
+          viewBox="0 0 32 28"
+          aria-hidden="true"
+        >
+          <path d="M5 20C8 10 16 3 26 6C22 8 20 13 23 20Z" fill="#d62e2e"
+          ></path>
+          <circle
+            cx="27"
+            cy="6"
+            r="3.4"
+            fill="#fff"
+            stroke="rgba(0,0,0,0.15)"
+            stroke-width="0.8"></circle>
+          <rect
+            x="3"
+            y="18"
+            width="22"
+            height="6.5"
+            rx="3.25"
+            fill="#fff"
+            stroke="rgba(0,0,0,0.15)"
+            stroke-width="0.8"></rect>
+        </svg>
       </span>
       <span class="sr-only sm:not-sr-only sm:inline-block sm:text-sm">
         Vatsal Trivedi
@@ -73,6 +106,7 @@ const isActive = (href: string) =>
           ))
         }
       </nav>
+      <SnowToggle transition:persist client:idle />
       <ModeToggle transition:persist client:load />
 
       <!-- Phones: native popover menu (light-dismiss + Esc built in, no JS). -->
@@ -140,6 +174,23 @@ const isActive = (href: string) =>
 </header>
 
 <style>
+  .festive-hat {
+    display: none;
+    transform: rotate(-22deg);
+    transform-origin: 60% 80%;
+    transition: transform 0.3s ease;
+  }
+  :global(html[data-festive]) .festive-hat {
+    display: block;
+  }
+  :global(a:hover) .festive-hat {
+    transform: rotate(-8deg) translateY(-1px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .festive-hat {
+      transition: none;
+    }
+  }
   .mobile-nav {
     max-height: calc(100dvh - 3.5rem);
     overflow-y: auto;

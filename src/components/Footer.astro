@@ -148,6 +148,10 @@ const link =
         <span>© {new Date().getFullYear()} {SITE.TITLE}</span>
         <span class="hidden sm:inline" aria-hidden="true">·</span>
         <span>Built with Astro</span>
+        <span
+          data-festive-greeting
+          hidden
+          class="text-sky-600 dark:text-sky-300"></span>
       </p>
       <a
         href="#main-content"
@@ -168,3 +172,26 @@ const link =
     />
   </div>
 </footer>
+
+<script>
+  import { isFestiveSeason } from './festive/festive'
+
+  // Filled in the browser so the line comes and goes with the season,
+  // without a rebuild.
+  function showGreeting() {
+    const el = document.querySelector<HTMLElement>('[data-festive-greeting]')
+    if (!el) return
+    const now = new Date()
+    if (!isFestiveSeason(now)) {
+      el.hidden = true
+      return
+    }
+    el.textContent =
+      now.getMonth() === 11
+        ? `// happy holidays, see you in ${now.getFullYear() + 1} ❄`
+        : `// happy new year, hello ${now.getFullYear()} ✦`
+    el.hidden = false
+  }
+
+  document.addEventListener('astro:page-load', showGreeting)
+</script>
