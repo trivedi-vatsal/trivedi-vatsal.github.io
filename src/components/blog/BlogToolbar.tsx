@@ -113,7 +113,7 @@ export function BlogToolbar({
           value={search}
           onChange={(event) => onSearchChange(event.target.value)}
           placeholder="Search"
-          className="border-input bg-background ring-offset-background placeholder:text-muted-foreground focus-visible:ring-ring w-full rounded-md border py-2 pr-3 pl-9 text-sm focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+          className="border-input bg-background ring-offset-background placeholder:text-muted-foreground focus-visible:ring-ring w-full rounded-md border py-2 pr-3 pl-9 text-base focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none lg:text-sm"
         />
       </label>
     </div>

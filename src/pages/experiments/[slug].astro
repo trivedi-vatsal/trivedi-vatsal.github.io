@@ -123,7 +123,9 @@ const projectNumber = String(index + 1).padStart(2, '0')
       </section>
 
       <section class="mt-12 max-w-5xl" aria-labelledby="capabilities-heading">
-        <div class="flex items-baseline justify-between gap-4">
+        <div
+          class="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+        >
           <div>
             <p class="bento-label">In practice</p>
             <h2
@@ -133,7 +135,7 @@ const projectNumber = String(index + 1).padStart(2, '0')
               What you can do with it
             </h2>
           </div>
-          <span class="text-muted-foreground font-mono text-xs">
+          <span class="text-muted-foreground shrink-0 font-mono text-xs">
             {experiment.capabilities.length} capabilities
           </span>
         </div>

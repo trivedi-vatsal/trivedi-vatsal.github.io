@@ -174,7 +174,8 @@ import { IDENTITY } from '../../lib/portfolio'
     }
     .identity-meta {
       padding: 20px 26px;
-      gap: 24px;
+      /* Three columns still fit inside the tile at 320px. */
+      gap: clamp(12px, 8vw - 12px, 24px);
     }
   }
 </style>
