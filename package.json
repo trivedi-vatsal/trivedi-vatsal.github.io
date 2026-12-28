@@ -18,10 +18,11 @@
     "check:discovery": "node --experimental-strip-types scripts/check-discovery.mjs"
   },
   "dependencies": {
-    "@astrojs/mdx": "^4.3.14",
-    "@astrojs/react": "^4.4.2",
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "3.7.3",
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/react": "^7.1.11",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/space-grotesk": "^5.3.0",
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "@icons-pack/react-simple-icons": "^13.13.0",
@@ -32,7 +33,7 @@
     "@radix-ui/react-slot": "^1.0.2",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4",
-    "astro": "^5.18.2",
+    "astro": "^7.5.3",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.0",
     "date-fns": "^4.4.0",
@@ -40,21 +41,21 @@
     "lucide-react": "^0.363.0",
     "mermaid": "^11.17.2",
     "next-themes": "^0.4.6",
+    "oxc-transform-react": "^0.156.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-markdown": "^10.1.0",
-    "sharp": "^0.33.3",
+    "sharp": "^0.35.6",
     "sonner": "^2.0.7",
     "tailwind-merge": "^2.2.2",
     "tailwindcss": "^4.3.3",
     "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.4",
-    "@types/node": "^20.11.30",
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.5",
     "@types/react": "^18.2.69",
     "@types/react-dom": "^18.2.22",
-    "astro-robots-txt": "^1.0.0",
     "prettier": "^3.2.5",
     "prettier-plugin-astro": "^0.13.0",
     "prettier-plugin-tailwindcss": "^0.6.14",
@@ -63,7 +64,7 @@
   "packageManager": "pnpm@9.1.4",
   "pnpm": {
     "overrides": {
-      "postcss-selector-parser": "7.1.6"
+      "postcss-selector-parser": "7.1.8"
     }
   }
 }

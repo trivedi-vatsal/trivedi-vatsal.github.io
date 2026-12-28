@@ -1,4 +1,5 @@
-import { defineCollection, z } from 'astro:content'
+import { defineCollection } from 'astro:content'
+import { z } from 'astro/zod'
 import { glob } from 'astro/loaders'
 import { validAnswerDates, validWebUrl } from './lib/discovery'
 import {
@@ -44,7 +45,6 @@ const notes = defineCollection({
     /** Name of the thing: movie, article, video… */
     title: z.string().optional(),
     link: z
-      .string()
       .url()
       .refine((u) => /^https?:\/\//.test(u), 'link must be http(s)')
       .optional(),
@@ -89,7 +89,7 @@ const sites = defineCollection({
   schema: z
     .object({
       title: z.string().trim().min(1),
-      url: z.string().url().refine(validWebUrl, 'url must be http(s)'),
+      url: z.url().refine(validWebUrl, 'url must be http(s)'),
       description: z.string().trim().min(1),
       addedDate: z.coerce.date(),
       tags: z.array(z.string().trim().min(1)).default([]),
