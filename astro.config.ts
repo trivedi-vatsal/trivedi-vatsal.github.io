@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config'
 import react from '@astrojs/react'
 import mdx from '@astrojs/mdx'
 import sitemap from '@astrojs/sitemap'
-import robotsTxt from 'astro-robots-txt'
+import { unified } from '@astrojs/markdown-remark'
 import tailwindcss from '@tailwindcss/vite'
 import { rehypeMermaidPre } from './src/lib/rehype-mermaid-pre'
 import { rehypeLinksNewTab } from './src/lib/rehype-links-new-tab'
@@ -26,14 +26,17 @@ export default defineConfig({
         return lastmod ? { ...item, lastmod } : item
       },
     }),
-    robotsTxt(),
   ],
+  // Keep HTML whitespace rules: text split across lines keeps its space.
+  compressHTML: true,
   markdown: {
     syntaxHighlight: {
       type: 'shiki',
       excludeLangs: ['mermaid'],
     },
-    rehypePlugins: [rehypeMermaidPre, rehypeLinksNewTab],
+    processor: unified({
+      rehypePlugins: [rehypeMermaidPre, rehypeLinksNewTab],
+    }),
   },
   vite: {
     plugins: [tailwindcss()],
