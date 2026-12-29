@@ -1,6 +1,7 @@
 /** Cover URLs under /experiments/{slug}.svg (public/). */
 export const EXPERIMENT_COVERS: Record<string, string> = {
   openpreflight: '/experiments/openpreflight.svg',
+  'drawer-sh': '/experiments/drawer-sh.svg',
   knock: '/experiments/knock.svg',
   'gh-helix': '/experiments/gh-helix.svg',
   'astro-markdown-block': '/experiments/astro-markdown-block.svg',

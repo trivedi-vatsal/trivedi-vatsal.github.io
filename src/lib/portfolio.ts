@@ -77,12 +77,12 @@ export const NOW = {
 
 /** Featured independent project. */
 export const FEATURED = {
-  name: 'openpreflight',
-  position: 'GitHub Checks, on your own server',
+  name: 'drawer.sh',
+  position: 'Good tools, kept within reach',
   description:
-    'Gate private pull requests with native GitHub Check Runs. One Go binary, one SQLite file, on a server you run.',
-  tags: ['Self-hosted CI', 'Go', 'SQLite', 'GitHub'],
-  href: 'https://openpreflight.xyz',
+    'Small, open-source tools that each do one job. The first is docent, in-app help for React, Vue, Svelte, and plain DOM.',
+  tags: ['Open source', 'TypeScript', 'npm'],
+  href: 'https://drawer.sh',
   external: true,
 }
 
@@ -107,6 +107,31 @@ export const CURRENTLY_BUILDING = {
  * (swap in real product shots later under public/experiments/).
  */
 export const EXPERIMENTS = [
+  {
+    title: 'drawer.sh',
+    slug: 'drawer-sh',
+    cover: 'drawer-sh',
+    kind: 'Open-source tools',
+    blurb:
+      'A home for small, open-source tools that each do one job. The first is docent, an in-app help library for React, Vue, Svelte, and plain DOM.',
+    overview:
+      'Small tools end up scattered across domains, repos, and bookmarks. drawer.sh keeps them in one place, and each one has to meet the same five promises before it goes in. docent is the only one there so far. Helpers and scripts are on the way.',
+    whatIBuilt:
+      'The drawer.sh site and docent 1.0. You tag the controls in your app, and Help shows a numbered map of the current screen with the help text for each one.',
+    builtFor: [
+      'People who build software',
+      'Product teams adding in-app help',
+      'Anyone who wants tools without telemetry',
+    ],
+    capabilities: [
+      'Add in-app help to a React, Vue, Svelte, or plain DOM app with docent',
+      'Run docent check in CI to catch tagged controls with no help text',
+      'Browse everything in the drawer by shelf, with its license and source',
+    ],
+    href: 'https://drawer.sh',
+    external: true,
+    action: 'Visit drawer.sh',
+  },
   {
     title: 'openpreflight',
     slug: 'openpreflight',
